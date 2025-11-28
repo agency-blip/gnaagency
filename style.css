@@ -1,0 +1,153 @@
+/* RESET */
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  background:#000;
+  color:#fff;
+  font-family:'Inter',sans-serif;
+  overflow-x:hidden;
+}
+
+/* 3D MOVING BACKGROUND */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:url("background.jpg") center/cover no-repeat;
+  z-index:-2;
+  animation: drift 40s ease-in-out infinite alternate;
+  opacity:0.25;
+}
+
+@keyframes drift{
+  0%{transform:scale(1) translate(0,0);}
+  100%{transform:scale(1.15) translate(-40px,-30px);}
+}
+
+/* DARK OVERLAY */
+.hero .overlay{
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,0.45);
+  z-index:-1;
+}
+
+/* HERO */
+.hero{
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  padding-left:10vw;
+  position:relative;
+}
+
+.hero h1{
+  font-family:'Playfair Display',serif;
+  font-size:90px;
+  font-weight:500;
+  line-height:1.05;
+  text-shadow:0 0 20px rgba(0,0,0,0.7);
+}
+
+.gold-line{
+  width:140px;
+  height:2px;
+  background:#D4AF37;
+  margin:20px 0;
+  opacity:0;
+}
+
+.subtitle{
+  font-size:22px;
+  color:#E8C56E;
+  margin-bottom:40px;
+  opacity:0.8;
+}
+
+.cta{
+  display:inline-block;
+  padding:14px 40px;
+  border:1px solid #D4AF37;
+  color:#D4AF37;
+  text-decoration:none;
+  letter-spacing:2px;
+  transition:0.3s;
+}
+
+.cta:hover{
+  background:#D4AF37;
+  color:#000;
+}
+
+/* SECTIONS */
+section{
+  padding:120px 10vw;
+}
+
+h2{
+  font-family:'Playfair Display',serif;
+  font-size:48px;
+  margin-bottom:20px;
+}
+
+/* SERVICES */
+.services-grid{
+  margin-top:40px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:32px;
+}
+
+.service-card{
+  padding:30px;
+  background:rgba(0,0,0,0.55);
+  border:1px solid rgba(212,175,55,0.4);
+  backdrop-filter:blur(4px);
+}
+
+/* STATS */
+.stats-grid{
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+}
+
+.stat h3{
+  font-size:50px;
+  color:#D4AF37;
+  margin-bottom:10px;
+}
+
+/* APPLY FORM */
+.apply-form{
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+  margin-top:30px;
+}
+
+.apply-form input,
+.apply-form textarea{
+  padding:14px;
+  background:rgba(0,0,0,0.5);
+  border:1px solid #D4AF37;
+  color:#fff;
+}
+
+.apply-form button{
+  padding:15px;
+  background:#D4AF37;
+  border:none;
+  color:#000;
+  cursor:pointer;
+  font-weight:600;
+  letter-spacing:1px;
+}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:40px;
+  color:#888;
+}
